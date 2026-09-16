@@ -1,6 +1,8 @@
 #pragma once
 
 #include "axioms.h"
+#include "impressions/transformations.h"
+#include "palettes/oscilla_palette.h"
 
 using namespace cosmology;
 
@@ -24,17 +26,7 @@ public:
           direction{scflt(2 * M_PI * Randomizer::generate_proportion())} {
     }
 
-    virtual void sing(Lattice &lattice, CentrifugalPalette &palette) = 0;
-
-    Point toroidalize(Point origin) {
-        auto theta = origin.y;
-        auto circumference = scflt(OBSERVATION_HEIGHT);
-        Point cardinal{
-            cyclic_embind_flt(0, origin.x, scflt(OBSERVATION_WIDTH)),
-            scflt(circumference / 2 * std::cos(theta / 2 + M_PI) + circumference / 2)
-        };
-        return cardinal;
-    }
+    virtual void sing(Lattice &lattice, OscillaPalette &palette) = 0;
 };
 
 class Fireflies : public Allegorion {
@@ -43,7 +35,7 @@ public:
         : Allegorion(chorus, fundamental, origin, color) {
     }
 
-    void sing(Lattice &lattice, CentrifugalPalette &palette) override {
+    void sing(Lattice &lattice, OscillaPalette &palette) override {
         float movement_magnitude = 0.01 + 0.01 * fundamental.energy;
         origin = Point::from_polar(origin, movement_magnitude, direction);
         direction += 0.01 * fundamental.delta;
@@ -66,7 +58,7 @@ public:
         : Allegorion(chorus, fundamental, origin, color) {
     }
 
-    void sing(Lattice &lattice, CentrifugalPalette &palette) override {
+    void sing(Lattice &lattice, OscillaPalette &palette) override {
         float movement_magnitude = 0.01 + 0.01 * fundamental.energy;
         origin = Point::from_polar(origin, movement_magnitude, direction);
         direction += 0.01 * fundamental.delta;

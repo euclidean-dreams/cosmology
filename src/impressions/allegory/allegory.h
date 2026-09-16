@@ -3,6 +3,8 @@
 #include "axioms.h"
 #include "../impression.h"
 #include "allegorion/allegorion.h"
+#include "allegorion/variegation.h"
+#include "palettes/oscilla_palette.h"
 
 using namespace cosmology;
 
@@ -14,7 +16,7 @@ private:
     int mode;
     vect<uptr<Harmony>> chorus;
     vect<uptr<Allegorion>> allegorions;
-    uptr<CentrifugalPalette> palette;
+    uptr<OscillaPalette> palette;
 
 public:
     Allegory(Psyche &psyche, int mode)
@@ -43,6 +45,8 @@ public:
                 allegorion = mkuptr<Toroidaloids>(chorus, fundamental, Point{x, y}, HSLColor{0, 100, 50});
             } else if (mode == 1) {
                 allegorion = mkuptr<Fireflies>(chorus, fundamental, Point{x, y}, HSLColor{0, 100, 50});
+            } else if (mode == 2) {
+                allegorion = mkuptr<Variegation>(chorus, fundamental, Point{x, y}, HSLColor{0, 100, 50});
             } else {
                 allegorion = mkuptr<Toroidaloids>(chorus, fundamental, Point{x, y}, HSLColor{0, 100, 50});
             }
@@ -51,9 +55,9 @@ public:
             index++;
         }
 
-        // palette
+        // palettes
         auto palette_harmony = psyche.create_harmony(luon_indices);
-        palette = mkuptr<CentrifugalPalette>(mv(palette_harmony), 33);
+        palette = mkuptr<OscillaPalette>(mv(palette_harmony));
     }
 
     uptr<Lattice> experience() override {

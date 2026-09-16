@@ -31,10 +31,16 @@ public:
             auto saturation = embind(25, color_magnitude, 100);
             auto lightness = embind(25, color_magnitude, 100);
             auto color = HSLColor(palette_color.hue, saturation, lightness);
-            auto pith = Pith{color.convert_to_rgb(), 3};
+            auto brush_size = luon.delta * 2;
+            if (brush_size < 0) {
+                brush_size = 0;
+            }
+            auto pith = Pith{color.convert_to_rgb(), brush_size};
             auto screen_x = scint(x) + scint(origin.x);
             auto screen_y = scint(z) + scint(origin.y);
-            lattice.set_pith(screen_x, screen_y, pith);
+
+            auto ovufied_origin = ovufy({screen_x, screen_y});
+            lattice.set_pith(scint(ovufied_origin.x), scint(ovufied_origin.y), pith);
         }
     }
 };
@@ -82,22 +88,8 @@ public:
     }
 
     void move() {
-        float distance = std::abs(harmony->energy() / 99) * MOVEMENT;
+        float distance = std::abs((*harmony->luons)[0]->smooth_log) * MOVEMENT;
         origin = Point::from_polar(origin, distance, direction);
-        if (origin.x < 0) {
-            origin.x = 0;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        } else if (origin.x >= OBSERVATION_WIDTH) {
-            origin.x = OBSERVATION_WIDTH - 1;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        }
-        if (origin.y < 0) {
-            origin.y = 0;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        } else if (origin.y >= OBSERVATION_HEIGHT) {
-            origin.y = OBSERVATION_HEIGHT - 1;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        }
         auto center_drift_direction = std::atan2(scflt(OBSERVATION_HEIGHT) / 2 - origin.y,
                                                  scflt(OBSERVATION_WIDTH) / 2 - origin.x);
         origin = Point::from_polar(origin, OBSERVATION_WIDTH / 2222, center_drift_direction);

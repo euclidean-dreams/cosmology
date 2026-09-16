@@ -79,6 +79,11 @@
                 src/impressions/ambiance.h
                 src/impressions/allegory/allegory.h
                 src/impressions/allegory/allegorion/allegorion.h
+                src/impressions/transformations.h
+                src/impressions/allegory/allegorion/variegation.h
+                src/impressions/skummer.h
+                src/impressions/helix.h
+                src/impressions/stasis.h
         )
         if (threads_found)
             set(

@@ -25,6 +25,10 @@ enum Impressions {
     ambiance,
     toroidaloids,
     fireflies,
+    variegation,
+    skummer,
+    helix,
+    stasis,
 
 #ifdef threads_found
     hymn,
@@ -38,6 +42,7 @@ private:
     uptr<Lattice> current_observation;
     uptr<Psyche> psyche;
     uptr<Impression> impression;
+    int tick = 0;
 
 public:
     Cosmology(int observation_width, int observation_height, int luon_count, Impressions impression_choice);

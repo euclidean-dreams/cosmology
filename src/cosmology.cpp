@@ -16,6 +16,9 @@
 #include "impressions/meshwork.h"
 #include "impressions/spherics.h"
 #include "impressions/ambiance.h"
+#include "impressions/skummer.h"
+#include "impressions/helix.h"
+#include "impressions/stasis.h"
 #include "impressions/allegory/allegory.h"
 
 #ifdef threads_found
@@ -27,13 +30,15 @@ namespace cosmology {
 int OBSERVATION_WIDTH;
 int OBSERVATION_HEIGHT;
 int LUON_COUNT;
+float GAIN = 1.0;
 float MOVEMENT = 1.0;
 float MAGNITUDE = 1.0;
 float RESONANCE = 1.0;
 float TWIST = 1.0;
 float CHAOS = 1.0;
 float COLOR = 1.0;
-uint64_t WORLD_SEED[4] = {333666333, 333999333, 999333999, 999666999};
+float ACCENT = 1.0;
+uint64_t WORLD_SEED[4] = {333777333, 333999333, 999333999, 999777999};
 int THREAD_COUNT = std::thread::hardware_concurrency();
 int RENDER_TIMEOUT_MICROSECONDS = 5000;
 
@@ -81,6 +86,14 @@ Cosmology::Cosmology(int observation_width, int observation_height, int luon_cou
         impression = mkuptr<allegory::Allegory>(*psyche, 0);
     } else if (impression_choice == Impressions::fireflies) {
         impression = mkuptr<allegory::Allegory>(*psyche, 1);
+    } else if (impression_choice == Impressions::variegation) {
+        impression = mkuptr<allegory::Allegory>(*psyche, 2);
+    } else if (impression_choice == Impressions::skummer) {
+        impression = mkuptr<skummer::Skummer>(*psyche);
+    } else if (impression_choice == Impressions::helix) {
+        impression = mkuptr<::helix::Helix>(*psyche);
+    } else if (impression_choice == Impressions::stasis) {
+        impression = mkuptr<::stasis::Stasis>(*psyche);
     }
 
 #ifdef threads_found

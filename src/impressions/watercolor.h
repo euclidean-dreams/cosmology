@@ -2,7 +2,9 @@
 
 #include "axioms.h"
 #include "impression.h"
+#include "transformations.h"
 #include "palettes/centrifugal_palette.h"
+#include "palettes/oscilla_palette.h"
 
 using namespace cosmology;
 
@@ -22,14 +24,14 @@ public:
           loci{} {
     }
 
-    void paint(Lattice &lattice, CentrifugalPalette &palette) {
+    void paint(Lattice &lattice, OscillaPalette &palette) {
         while (loci.size() > luon.smooth_log * 3 * CHAOS) {
             loci.pop_front();
         }
-        while (loci.size() < luon.smooth_log * 3 * CHAOS) {
+        while (loci.size() < luon.smooth_log * 9 * CHAOS) {
             Point splat{
-                Randomizer::generate(luon.smooth_log * TWIST * OBSERVATION_WIDTH / 99) * Randomizer::generate_sign(),
-                Randomizer::generate(luon.smooth_log * TWIST * OBSERVATION_HEIGHT / 99) * Randomizer::generate_sign()
+                Randomizer::generate(luon.smooth_log * TWIST * OBSERVATION_WIDTH / 33) * Randomizer::generate_sign(),
+                Randomizer::generate(luon.smooth_log * TWIST * OBSERVATION_HEIGHT / 33) * Randomizer::generate_sign()
             };
             loci.push_front(splat);
         }
@@ -38,11 +40,12 @@ public:
             auto palette_color = palette.get_color();
             auto current_color = palette_color;
             auto hue_mod = Randomizer::generate(RESONANCE) * luon.delta;
-            current_color.lightness = embind(0, 33 + luon.energy * 33, 100);
+            current_color.lightness = embind(0, 33 + luon.energy * 9, 100);
             current_color.saturation = embind(0, 50 + luon.energy * 3, 100);
             current_color.hue = cyclic_embind(0, current_color.hue + hue_mod, HSL_HUE_MAX);
-            auto adjusted_point = Point{origin.x + point.x, origin.y + point.y};
-            auto radius = MAGNITUDE * (luon.smooth_log * 9 - scflt(index) * 3);
+            auto ovufied_origin = ovufy(origin);
+            auto adjusted_point = Point{ovufied_origin.x + point.x, ovufied_origin.y + point.y};
+            auto radius = MAGNITUDE * (luon.energy * 9 - scflt(index) * 3);
             if (radius > MAGNITUDE * OBSERVATION_WIDTH / 9) {
                 radius = MAGNITUDE * OBSERVATION_WIDTH / 9;
             }
@@ -56,22 +59,8 @@ public:
     }
 
     void move() {
-        float distance = std::abs(luon.delta) * MOVEMENT;
+        float distance = std::abs(luon.smooth_log) * MOVEMENT;
         origin = Point::from_polar(origin, distance, direction);
-        if (origin.x < 0) {
-            origin.x = 0;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        } else if (origin.x >= OBSERVATION_WIDTH) {
-            origin.x = OBSERVATION_WIDTH - 1;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        }
-        if (origin.y < 0) {
-            origin.y = 0;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        } else if (origin.y >= OBSERVATION_HEIGHT) {
-            origin.y = OBSERVATION_HEIGHT - 1;
-            direction += M_PI * Randomizer::generate_proportion() + M_PI / 2;
-        }
         auto center_drift_direction = std::atan2(scflt(OBSERVATION_HEIGHT) / 2 - origin.y,
                                                  scflt(OBSERVATION_WIDTH) / 2 - origin.x);
         origin = Point::from_polar(origin, OBSERVATION_WIDTH / 2222, center_drift_direction);
@@ -82,7 +71,7 @@ class Watercolor : public Impression {
 private:
     Psyche &psyche;
     vect<uptr<Splash>> splashes;
-    uptr<CentrifugalPalette> palette;
+    uptr<OscillaPalette> palette;
 
 public:
     Watercolor(Psyche &psyche)
@@ -102,7 +91,7 @@ public:
         }
 
         harmony = this->psyche.create_harmony(luon_indices);
-        palette = mkuptr<CentrifugalPalette>(mv(harmony), 333);
+        palette = mkuptr<OscillaPalette>(mv(harmony));
     }
 
     uptr<Lattice> experience() override {

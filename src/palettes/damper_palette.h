@@ -10,10 +10,17 @@ private:
     uptr<Harmony> harmony;
     float hue_mod = 0.1;
     float hue = 0;
+    int hue_offset = 0;
 
 public:
     DamperPalette(uptr<Harmony> harmony) :
         harmony{mv(harmony)} {
+    }
+
+    DamperPalette(uptr<Harmony> harmony, int hue_offset) :
+        harmony{mv(harmony)},
+        hue_offset{hue_offset} {
+        hue += scflt(hue_offset);
     }
 
 
