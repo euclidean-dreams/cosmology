@@ -46,10 +46,10 @@ public:
             damper_delta += 0.01;
         }
         if (excitement >= 10) {
-            damper += damper_delta;
+            damper += damper_delta * 2;
         }
         if (excitement <= 10) {
-            damper -= damper_delta;
+            damper -= damper_delta * 4;
         }
         damper_delta -= 0.001;
         if (damper_delta < 0.01) {
@@ -57,9 +57,9 @@ public:
         }
 
 
-        palette_index = embind(0, scflt(damper_delta * 3), COLOR_COUNT - 1);
+        palette_index = embind(0, scflt(damper_delta * 5), COLOR_COUNT - 1);
         auto color = HSLColor{palettes[palette_index]->get_color().hue, 100, scint(excitement / 2)};
-        auto adjusted_origin = origin;
+        auto adjusted_origin = ovufy(origin);
         lattice.set_pith(scint(adjusted_origin.x), scint(adjusted_origin.y), Pith{color.convert_to_rgb(), 1});
     }
 };
@@ -76,7 +76,8 @@ public:
         : psyche{psyche} {
         vect<int> luon_indices{};
         luon_indices.reserve(LANTERN_COUNT);
-        for (int i = 0; i < LANTERN_COUNT; i++) {
+        // ignore the bottom three, since they're significantly more volatile than the others
+        for (int i = 3; i < LANTERN_COUNT; i++) {
             luon_indices.push_back(i);
         }
         auto harmony = this->psyche.create_harmony(luon_indices);
