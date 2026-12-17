@@ -29,6 +29,7 @@ enum Impressions {
     skummer,
     helix,
     stasis,
+    seaside,
 
 #ifdef threads_found
     hymn,

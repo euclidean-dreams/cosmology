@@ -18,6 +18,7 @@
 #include "impressions/ambiance.h"
 #include "impressions/skummer.h"
 #include "impressions/helix.h"
+#include "impressions/seaside.h"
 #include "impressions/stasis.h"
 #include "impressions/allegory/allegory.h"
 
@@ -94,6 +95,8 @@ Cosmology::Cosmology(int observation_width, int observation_height, int luon_cou
         impression = mkuptr<::helix::Helix>(*psyche);
     } else if (impression_choice == Impressions::stasis) {
         impression = mkuptr<::stasis::Stasis>(*psyche);
+    } else if (impression_choice == Impressions::seaside) {
+        impression = mkuptr<::seaside::Seaside>(*psyche);
     }
 
 #ifdef threads_found

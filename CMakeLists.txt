@@ -84,6 +84,7 @@
                 src/impressions/skummer.h
                 src/impressions/helix.h
                 src/impressions/stasis.h
+                src/impressions/seaside.h
         )
         if (threads_found)
             set(
